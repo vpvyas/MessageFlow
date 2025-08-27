@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini whatsapp</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>All chats</h1>
+   <% for(chat of chats){%>
+    <div class="card">
+        <p>From <%=chat.from%></p>
+        <p>Recived By:<%=chat.to%></p>
+        <p class="msg">Message: <%=chat.message%></p>
+        <!--split(" ") make a array that is specifies with condition it says that string 
+        is given and it could make diffrent quote by let str="apna collage 
+        if i apply split then ['apna','collage']" is our output-->
+        <p><%=chat.created_at.toString().split(" ").slice(0,4).join(" ")%></p>
+        <form action="chats/<%=chat._id%>/edit" method="get" class="oneline">
+         <button>Edit</button> 
+        </form>
+        <form action="/chats/<%=chat._id%>/?_method=DELETE" method="post" class="oneline"  onsubmit="return confirm('Are you sure you want to delete this chat?');">
+            <button >Delete</button>
+        </form>
+    </div>
+    <%}%>
+    <br>
+    <form action="/chats/new" method="get">
+   <button>new chat</button> 
+   </form>
+</body>
+</html>
